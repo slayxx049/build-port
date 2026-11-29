@@ -116,8 +116,7 @@ function resizeHistory(){hs=size(hc)}resizeHistory();
 const stars=Array.from({length:950},()=>({x:Math.random(),y:Math.random(),z:.15+Math.random()*.85,s:.3+Math.random()*1.15,p:Math.random()*6.28}));
 let pointer={x:.5,y:.5};hc.addEventListener('pointermove',e=>{const r=hc.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width;pointer.y=(e.clientY-r.top)/r.height});
 function historyCosmos(){const{w,h,d}=hs;hctx.clearRect(0,0,w,h);ht+=reduceMotion?0:.002;for(const s of stars){const drift=Math.sin(ht+s.p)*.008,px=(s.x+drift+(pointer.x-.5)*.012*s.z+1)%1,py=(s.y+Math.cos(ht*.7+s.p)*.006+(pointer.y-.5)*.012*s.z+1)%1;hctx.fillStyle=s.z>.88?'rgba(202,255,104,'+(.22+s.z*.5)+')':'rgba(128,165,220,'+(.12+s.z*.48)+')';hctx.beginPath();hctx.arc(px*w,py*h,s.s*d,0,Math.PI*2);hctx.fill()}if(!reduceMotion)requestAnimationFrame(historyCosmos)}historyCosmos();addEventListener('resize',resizeHistory);
-// Keep the travelling ray centred on the connector and map its travel to the
-// timeline's real rendered height (not scrollHeight, which can include overflow).
+// Grow the illuminated ray downward from the timeline's top as the visitor scrolls.
 const historySection=document.getElementById('history');
 const timeline=historySection?.querySelector('.timeline');
 if(timeline){
@@ -140,13 +139,12 @@ if(timeline){
   const viewportHeight=window.innerHeight;
   const connectorBottom=parseFloat(getComputedStyle(timeline,'::before').bottom);
   const trackHeight=timeline.clientHeight-(Number.isFinite(connectorBottom)?connectorBottom:0);
-  const rayHeight=timelineRay.offsetHeight;
-  const travel=Math.max(0,trackHeight-rayHeight);
   const progressRange=rect.height+viewportHeight*.56;
   const progress=progressRange>0
    ? Math.max(0,Math.min(1,(viewportHeight*.78-rect.top)/progressRange))
    : 0;
-  timelineRay.style.transform='translate3d(0,'+(progress*travel)+'px,0)';
+  timelineRay.style.height=trackHeight+'px';
+  timelineRay.style.transform='scaleY('+progress+')';
  }
  function requestTimelineRayUpdate(){
   if(!progressFrame)progressFrame=requestAnimationFrame(updateTimelineRay);
