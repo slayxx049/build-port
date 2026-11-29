@@ -669,6 +669,19 @@ body.boot-active{overflow:hidden}
   rgba(116,223,255,0) 100%);
  filter:drop-shadow(0 0 2px #eaffff) drop-shadow(0 0 6px #74dfff) drop-shadow(0 0 10px rgba(116,223,255,.62));
 }
+.timeline-ray:after{
+ content:"";
+ position:absolute;
+ left:50%;
+ bottom:-2px;
+ width:18px;
+ height:7px;
+ border-radius:50%;
+ transform:translateX(-50%);
+ background:radial-gradient(ellipse, #eaffff 0%, #74dfff 28%, rgba(116,223,255,.48) 55%, transparent 78%);
+ box-shadow:0 0 4px #eaffff, 0 0 9px #74dfff, 0 0 16px rgba(116,223,255,.5);
+ pointer-events:none;
+}
 .timeline .event{position:relative;z-index:2}
 .timeline .dot{z-index:5}
 .history .history-head h2,
