@@ -693,3 +693,6 @@ body.boot-active{overflow:hidden}
  .timeline:before{left:8px}
  .timeline-ray{left:7px}
 }
+
+
+/* CHECKPOINT 1: timeline ray reference state — travelling beam, cyan endpoint glow, and scroll-synchronised travel. */
