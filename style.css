@@ -662,12 +662,13 @@ body.boot-active{overflow:hidden}
  transform:scaleY(0);
  transform-origin:top;
  background:linear-gradient(to bottom,
-  #caff68 0%,
-  #eaffff 16%,
-  #f4ffff 58%,
-  #b9f3ff 78%,
+  #caff8a 0%,
+  #caff8a 48%,
+  #c5f7a0 54%,
+  #a8f2c9 60%,
+  #82eaff 72%,
   #74dfff 100%);
- filter:drop-shadow(0 0 2px #eaffff) drop-shadow(0 0 6px #74dfff) drop-shadow(0 0 10px rgba(116,223,255,.62));
+ filter:drop-shadow(0 0 2px #d7ff9a) drop-shadow(0 0 6px #a7f5b7) drop-shadow(0 0 10px rgba(116,223,255,.62));
 }
 .timeline-ray:after{
  content:"";
