@@ -138,7 +138,8 @@ if(timeline){
   progressFrame=0;
   const rect=timeline.getBoundingClientRect();
   const viewportHeight=window.innerHeight;
-  const trackHeight=timeline.clientHeight;
+  const connectorBottom=parseFloat(getComputedStyle(timeline,'::before').bottom);
+  const trackHeight=timeline.clientHeight-(Number.isFinite(connectorBottom)?connectorBottom:0);
   const rayHeight=timelineRay.offsetHeight;
   const travel=Math.max(0,trackHeight-rayHeight);
   const progressRange=rect.height+viewportHeight*.56;
